@@ -76,13 +76,29 @@ K = Matrix([
 3. Using the options
 
 ```js
-const K = fcnnls(X, Y, {
+const { K, info } = fcnnls(X, Y, {
   info: true, // returns the error/iteration.
   maxIterations: 5,
   gradientTolerance: 0,
 });
-/* same result than 2*/
+/* K is the same result as in 2 */
+/* info = { rse: [[...], [...], [...]], iterations: 3 } */
 ```
+
+### Options
+
+Both `fcnnls` and `fcnnlsVector` accept the same options.
+
+| Option              | Type      | Default         | Description                                                                                             |
+| ------------------- | --------- | --------------- | ------------------------------------------------------------------------------------------------------- |
+| `maxIterations`     | `number`  | `3 * X.columns` | Maximum number of iterations of the active-set loop.                                                    |
+| `gradientTolerance` | `number`  | `1e-5`          | Larger values (like `1e-4`) can help when the iteration limit is exceeded.                              |
+| `info`              | `boolean` | `false`         | When `true`, also returns `info` with the root squared error per column of `Y` and the iteration count. |
+| `interceptAtZero`   | `boolean` | `true`          | Set to `false` to add a column of ones to the left of `X`, fitting an intercept.                        |
+
+### Result
+
+`K` is always a `Matrix` of non-negative coefficients. When `info: true`, the result also carries `info.rse` (root squared error, one row per computation of `K`) and `info.iterations`.
 
 ## [API Documentation](https://mljs.github.io/fcnnls/)
 
