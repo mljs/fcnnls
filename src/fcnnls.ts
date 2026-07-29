@@ -70,10 +70,10 @@ export function fcnnls<T extends boolean | undefined>(
   // pre-computes part of pseudo-inverse. XtX is the symmetric Gram matrix XᵀX;
   // gram() computes this bit-identically to Xt.mmul(X) but only fills the upper
   // triangle, skips zeros and never materializes the transpose, so it is much
-  // faster on the sparse predictor matrices common here.
-  const Xt = X.transpose();
+  // faster on the sparse predictor matrices common here. transposeMultiply()
+  // applies the same trick to XᵀY.
   const XtX = X.gram();
-  const XtY = Xt.mmul(Y);
+  const XtY = X.transposeMultiply(Y);
 
   const { columns: nColsY, rows: nRowsY } = Y;
   const { columns: nColsX, rows: nRowsX } = X;
