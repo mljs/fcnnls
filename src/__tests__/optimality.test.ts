@@ -13,7 +13,6 @@ test('identity X, Y 1-dimension', () => {
   const { XtX, XtY } = input;
   const { iter, W, K, Pset, Fset } = initialisation(input);
   const l = X.columns;
-  const p = Y.columns;
   const D = K.clone();
   const result = optimality({
     iter,
@@ -25,7 +24,6 @@ test('identity X, Y 1-dimension', () => {
     W,
     K,
     l,
-    p,
     D,
     gradientTolerance: 10e-10,
   });

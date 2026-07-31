@@ -228,7 +228,6 @@ export function fcnnls<T extends boolean | undefined>(
       W,
       K,
       l: nColsX,
-      p: nColsY,
       D,
       gradientTolerance,
     });
