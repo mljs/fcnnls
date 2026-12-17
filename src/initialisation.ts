@@ -5,34 +5,21 @@ import { cssls } from './cssls.ts';
 interface Initialisation {
   XtX: Matrix;
   XtY: Matrix;
-  nRowsX: number;
   nColsX: number;
-  nRowsY: number;
   nColsY: number;
 }
 /**
  * Solves OLS problem,  overwriting the negative values of K with 0.
  * It also pre-computes part of the pseudo-inverse used to solve Least Squares.
- * @param options
- * @param options.XtX - input data matrix
- * @param options.XtY - output data matrix
- * @param options.nRowsX
- * @param options.nColsX
- * @param options.nRowsY
- * @param options.nColsY
+ * @param options - The inputs.
+ * @param options.XtX - The Gram matrix XᵀX.
+ * @param options.XtY - The matrix XᵀY.
+ * @param options.nColsX - Number of columns of X.
+ * @param options.nColsY - Number of columns of Y.
  * @returns initial values for the algorithm (including the solution K to least squares, overwriting of negative values with 0)
  */
-export function initialisation({
-  XtX,
-  XtY,
-  nRowsX,
-  nColsX,
-  nRowsY,
-  nColsY,
-}: Initialisation) {
+export function initialisation({ XtX, XtY, nColsX, nColsY }: Initialisation) {
   const iter = 0;
-
-  if (nRowsY !== nRowsX) throw new Error('ERROR: matrix size not compatible');
 
   const W = Matrix.zeros(nColsX, nColsY);
   const K = cssls({ XtX, XtY, Pset: null, nColsX, nColsY }); //K same dim as W
