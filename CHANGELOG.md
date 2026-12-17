@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.2.0](https://github.com/mljs/fcnnls/compare/v3.1.0...v3.2.0) (2026-12-17)
+
+
+### Features
+
+* decompose the matrix into blocs when possible before calculating fcnnls ([81de962](https://github.com/mljs/fcnnls/commit/81de96223c6a2f0d22de06192bcab37a8be9488a))
+
+
+### Performance Improvements
+
+* avoid quadratic work in the optimality check ([e3cc09c](https://github.com/mljs/fcnnls/commit/e3cc09c62aebb6becb6be7a0e24a4a04787a0d83))
+
 ## [3.1.0](https://github.com/mljs/fcnnls/compare/v3.0.0...v3.1.0) (2026-06-23)
 
 
