@@ -118,6 +118,17 @@ test('matrix/target', () => {
   assertResult(result, answer);
 });
 
+test('matrix/target, solved by independent blocks', () => {
+  const result = fcnnls(matrix, target);
+  assertResult(result, answer);
+});
+
+test('matrix/target, maxIterations is checked in each block', () => {
+  expect(() => fcnnls(matrix, target, { maxIterations: 1 })).toThrow(
+    'Maximum number of iterations exceeded',
+  );
+});
+
 test('matrix/target should throw here', () => {
   const X = matrix;
   const Y = target;
